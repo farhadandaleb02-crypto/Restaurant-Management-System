@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<section class="panel">
+  <h1><%= title %></h1>
+  <form action="<%= action %>" method="post">
+    <label>Customer Name <input type="text" name="customerName" value="<%= order.customerName || currentUser.name %>" required></label>
+    <label>Order Type
+      <select name="orderType">
+        <% ['dine-in', 'takeaway', 'delivery'].forEach((type) => { %>
+          <option value="<%= type %>" <%= order.orderType === type ? 'selected' : '' %>><%= type %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Table Number <input type="text" name="tableNumber" value="<%= order.tableNumber || '' %>"></label>
+    <label>Delivery Address <textarea name="deliveryAddress"><%= order.deliveryAddress || '' %></textarea></label>
+
+    <h2>Items</h2>
+    <% for (let i = 0; i < 3; i += 1) { const existing = order.items && order.items[i] ? order.items[i] : {}; %>
+      <div class="item-row">
+        <select name="items[<%= i %>][menuItem]">
+          <option value="">Choose item</option>
+          <% menuItems.forEach((item) => { %>
+            <option value="<%= item.id %>" <%= String(existing.menuItem || '') === String(item.id) ? 'selected' : '' %>><%= item.name %> - $<%= item.price.toFixed(2) %></option>
+          <% }) %>
+        </select>
+        <input type="number" name="items[<%= i %>][quantity]" min="0" value="<%= existing.quantity || '' %>" placeholder="Qty">
+      </div>
+    <% } %>
+
+    <% if (['owner', 'manager', 'waiter', 'kitchen'].includes(currentUser.role)) { %>
+      <label>Status
+        <select name="status">
+          <% ['pending', 'paid', 'preparing', 'ready', 'completed', 'cancelled'].forEach((status) => { %>
+            <option value="<%= status %>" <%= order.status === status ? 'selected' : '' %>><%= status %></option>
+          <% }) %>
+        </select>
+      </label>
+    <% } %>
+    <% if (['owner', 'manager', 'waiter'].includes(currentUser.role)) { %>
+      <label>Payment Status
+        <select name="paymentStatus">
+          <% ['unpaid', 'paid'].forEach((status) => { %>
+            <option value="<%= status %>" <%= order.paymentStatus === status ? 'selected' : '' %>><%= status %></option>
+          <% }) %>
+        </select>
+      </label>
+    <% } %>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

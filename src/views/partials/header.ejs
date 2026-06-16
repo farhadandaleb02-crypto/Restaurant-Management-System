@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> - Restaurant Management</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/dashboard" class="brand">Restaurant Management</a>
+      <nav>
+        <% if (currentUser) { %>
+          <a href="/dashboard">Dashboard</a>
+          <% if (['owner', 'manager'].includes(currentUser.role)) { %>
+            <a href="/categories">Categories</a>
+            <a href="/menu-items">Menu Items</a>
+          <% } %>
+          <a href="/orders">Orders</a>
+          <form action="/logout" method="post" class="inline">
+            <button type="submit">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login">Login</a>
+          <a href="/register">Register</a>
+        <% } %>
+      </nav>
+    </header>
+    <main class="container">

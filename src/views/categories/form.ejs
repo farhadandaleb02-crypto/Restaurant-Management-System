@@ -1,0 +1,12 @@
+<%- include('../partials/header') %>
+
+<section class="panel">
+  <h1><%= title %></h1>
+  <form action="<%= action %>" method="post">
+    <label>Name <input type="text" name="name" value="<%= category.name || '' %>" required></label>
+    <label>Description <textarea name="description"><%= category.description || '' %></textarea></label>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+
+<section class="panel">
+  <h1><%= title %></h1>
+  <form action="<%= action %>" method="post">
+    <label>Name <input type="text" name="name" value="<%= menuItem.name || '' %>" required></label>
+    <label>Description <textarea name="description"><%= menuItem.description || '' %></textarea></label>
+    <label>Price <input type="number" name="price" step="0.01" min="0" value="<%= menuItem.price || '' %>" required></label>
+    <label>Category
+      <select name="category" required>
+        <% categories.forEach((category) => { %>
+          <option value="<%= category.id %>" <%= String(menuItem.category || '') === String(category.id) ? 'selected' : '' %>><%= category.name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>Image URL <input type="url" name="imageUrl" value="<%= menuItem.imageUrl || '' %>"></label>
+    <label class="checkbox"><input type="checkbox" name="isAvailable" <%= menuItem.isAvailable === false ? '' : 'checked' %>> Available</label>
+    <button type="submit">Save</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

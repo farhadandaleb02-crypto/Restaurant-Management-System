@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+
+<section class="panel narrow">
+  <h1>Login</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/login" method="post">
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit">Login</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

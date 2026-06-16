@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+
+<h1>Dashboard</h1>
+<section class="stats">
+  <article><strong><%= stats.totalCategories %></strong><span>Total categories</span></article>
+  <article><strong><%= stats.totalMenuItems %></strong><span>Total menu items</span></article>
+  <article><strong><%= stats.totalOrders %></strong><span>Total orders</span></article>
+  <article><strong><%= stats.pendingOrders %></strong><span>Pending orders</span></article>
+  <article><strong><%= stats.completedOrders %></strong><span>Completed orders</span></article>
+  <article><strong>$<%= stats.totalSales.toFixed(2) %></strong><span>Total sales</span></article>
+</section>
+
+<%- include('partials/footer') %>

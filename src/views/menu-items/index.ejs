@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<div class="page-title">
+  <h1>Menu Items</h1>
+  <a class="button" href="/menu-items/new">New Menu Item</a>
+</div>
+
+<table>
+  <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% menuItems.forEach((item) => { %>
+      <tr>
+        <td><%= item.name %></td>
+        <td><%= item.category ? item.category.name : '' %></td>
+        <td>$<%= item.price.toFixed(2) %></td>
+        <td><%= item.isAvailable ? 'Yes' : 'No' %></td>
+        <td class="actions">
+          <a href="/menu-items/<%= item.id %>/edit">Edit</a>
+          <form action="/menu-items/<%= item.id %>?_method=DELETE" method="post">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('../partials/footer') %>

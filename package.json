@@ -1,18 +1,48 @@
 {
   "name": "restaurant-management-system",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Ahmad Farhad Andaleb",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "check:syntax": "node scripts/check-syntax.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node scripts/seedOwner.js",
+    "start": "node src/server.js",
+    "test": "jest"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
     "express": "^5.2.1",
-    "mongoose": "^9.6.3",
-    "nodemon": "^3.1.14"
+    "express-session": "^1.19.0",
+    "jsonwebtoken": "^9.0.3",
+    "method-override": "^3.0.0",
+    "mongoose": "^9.7.0",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "passport-local": "^1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farhadandaleb02-crypto/Restaurant-Management-System.git"
+  },
+  "bugs": {
+    "url": "https://github.com/farhadandaleb02-crypto/Restaurant-Management-System/issues"
+  },
+  "homepage": "https://github.com/farhadandaleb02-crypto/Restaurant-Management-System#readme",
+  "devDependencies": {
+    "eslint": "^10.5.0",
+    "jest": "^30.4.2",
+    "nodemon": "^3.1.14",
+    "prettier": "^3.8.4",
+    "supertest": "^7.2.2"
+  },
+  "directories": {
+    "test": "tests"
   }
 }
