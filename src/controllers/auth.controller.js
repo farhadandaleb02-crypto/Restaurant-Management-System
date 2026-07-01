@@ -92,7 +92,7 @@ async function createUser(data) {
     name: data.name,
     email,
     password,
-    role: data.role || 'customer',
+    role: 'customer',
   });
 }
 

@@ -15,4 +15,15 @@ function requireRoles(...roles) {
   };
 }
 
-module.exports = { requireRoles };
+function staffRolesFor(user) {
+  if (!user) return [];
+  if (user.role === 'owner') return ['manager', 'waiter', 'kitchen'];
+  if (user.role === 'manager') return ['waiter', 'kitchen'];
+  return [];
+}
+
+function canManageStaffRole(user, role) {
+  return staffRolesFor(user).includes(role);
+}
+
+module.exports = { canManageStaffRole, requireRoles, staffRolesFor };

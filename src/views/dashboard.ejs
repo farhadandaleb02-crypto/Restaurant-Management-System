@@ -1,13 +1,24 @@
 <%- include('partials/header') %>
 
-<h1>Dashboard</h1>
+<section class="welcome">
+  <div>
+    <p class="eyebrow">Restaurant dashboard</p>
+    <h1>Welcome<% if (currentUser) { %>, <%= currentUser.name %><% } %></h1>
+    <p>Track your menu, categories, and orders from one simple university-project dashboard.</p>
+  </div>
+  <div class="welcome-badge">
+    <strong><%= currentUser ? currentUser.role : 'guest' %></strong>
+    <span class="role">Current role</span>
+  </div>
+</section>
+
 <section class="stats">
-  <article><strong><%= stats.totalCategories %></strong><span>Total categories</span></article>
-  <article><strong><%= stats.totalMenuItems %></strong><span>Total menu items</span></article>
-  <article><strong><%= stats.totalOrders %></strong><span>Total orders</span></article>
-  <article><strong><%= stats.pendingOrders %></strong><span>Pending orders</span></article>
-  <article><strong><%= stats.completedOrders %></strong><span>Completed orders</span></article>
-  <article><strong>$<%= stats.totalSales.toFixed(2) %></strong><span>Total sales</span></article>
+  <article class="stat-card"><span class="icon">C</span><strong><%= stats.totalCategories %></strong><span>Total categories</span></article>
+  <article class="stat-card"><span class="icon">M</span><strong><%= stats.totalMenuItems %></strong><span>Total menu items</span></article>
+  <article class="stat-card"><span class="icon">O</span><strong><%= stats.totalOrders %></strong><span>Total orders</span></article>
+  <article class="stat-card"><span class="icon">P</span><strong><%= stats.pendingOrders %></strong><span>Pending orders</span></article>
+  <article class="stat-card"><span class="icon">D</span><strong><%= stats.completedOrders %></strong><span>Completed orders</span></article>
+  <article class="stat-card"><span class="icon">$</span><strong>$<%= stats.totalSales.toFixed(2) %></strong><span>Total sales</span></article>
 </section>
 
 <%- include('partials/footer') %>

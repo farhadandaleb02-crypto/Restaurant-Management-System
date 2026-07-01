@@ -1,8 +1,9 @@
 <%- include('../partials/header') %>
 
-<section class="panel">
+<section class="form-card">
+  <p class="eyebrow">Menu item details</p>
   <h1><%= title %></h1>
-  <form action="<%= action %>" method="post">
+  <form action="<%= action %>" method="post" enctype="multipart/form-data">
     <label>Name <input type="text" name="name" value="<%= menuItem.name || '' %>" required></label>
     <label>Description <textarea name="description"><%= menuItem.description || '' %></textarea></label>
     <label>Price <input type="number" name="price" step="0.01" min="0" value="<%= menuItem.price || '' %>" required></label>
@@ -13,9 +14,18 @@
         <% }) %>
       </select>
     </label>
-    <label>Image URL <input type="url" name="imageUrl" value="<%= menuItem.imageUrl || '' %>"></label>
+    <% if (menuItem.imagePath) { %>
+      <div class="current-picture">
+        <p>Current picture</p>
+        <img src="<%= menuItem.imagePath %>" alt="Current picture of <%= menuItem.name %>" class="menu-thumb">
+      </div>
+    <% } %>
+    <label>Picture <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></label>
     <label class="checkbox"><input type="checkbox" name="isAvailable" <%= menuItem.isAvailable === false ? '' : 'checked' %>> Available</label>
-    <button type="submit">Save</button>
+    <div class="form-actions">
+      <button type="submit">Save</button>
+      <a class="button secondary" href="/menu-items">Cancel</a>
+    </div>
   </form>
 </section>
 

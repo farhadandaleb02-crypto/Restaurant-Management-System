@@ -1,35 +1,50 @@
 <%- include('../partials/header') %>
 
 <div class="page-title">
-  <h1>Orders</h1>
+  <div>
+    <p class="eyebrow">Service queue</p>
+    <h1>Orders</h1>
+    <p class="muted">Review order status, payment, and totals from a single responsive table.</p>
+  </div>
   <% if (['owner', 'manager', 'waiter', 'customer'].includes(currentUser.role)) { %>
     <a class="button" href="/orders/new">New Order</a>
   <% } %>
 </div>
 
-<table>
-  <thead><tr><th>Customer</th><th>Type</th><th>Status</th><th>Payment</th><th>Total</th><th>Actions</th></tr></thead>
-  <tbody>
-    <% orders.forEach((order) => { %>
-      <tr>
-        <td><%= order.customerName %></td>
-        <td><%= order.orderType %></td>
-        <td><%= order.status %></td>
-        <td><%= order.paymentStatus %></td>
-        <td>$<%= order.total.toFixed(2) %></td>
-        <td class="actions">
-          <% if (['owner', 'manager', 'waiter', 'kitchen'].includes(currentUser.role)) { %>
-            <a href="/orders/<%= order.id %>/edit">Edit</a>
-          <% } %>
-          <% if (['owner', 'manager', 'waiter'].includes(currentUser.role)) { %>
-            <form action="/orders/<%= order.id %>?_method=DELETE" method="post">
-              <button type="submit">Delete</button>
-            </form>
-          <% } %>
-        </td>
-      </tr>
-    <% }) %>
-  </tbody>
-</table>
+<% if (orders.length === 0) { %>
+  <section class="empty-state">
+    <h2>No orders yet</h2>
+    <p>Create an order to begin tracking kitchen progress and payments.</p>
+  </section>
+<% } else { %>
+  <section class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Customer</th><th>Type</th><th>Status</th><th>Payment</th><th>Total</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% orders.forEach((order) => { %>
+            <tr>
+              <td><%= order.customerName %></td>
+              <td><%= order.orderType %></td>
+              <td><span class="badge <%= order.status %>"><%= order.status %></span></td>
+              <td><span class="badge <%= order.paymentStatus === 'paid' ? 'order-paid' : 'unpaid' %>"><%= order.paymentStatus %></span></td>
+              <td><strong>$<%= order.total.toFixed(2) %></strong></td>
+              <td class="actions">
+                <% if (['owner', 'manager', 'waiter', 'kitchen'].includes(currentUser.role)) { %>
+                  <a class="button edit" href="/orders/<%= order.id %>/edit">Edit</a>
+                <% } %>
+                <% if (['owner', 'manager', 'waiter'].includes(currentUser.role)) { %>
+                  <form action="/orders/<%= order.id %>?_method=DELETE" method="post">
+                    <button class="delete" type="submit">Delete</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% } %>
 
 <%- include('../partials/footer') %>

@@ -1,6 +1,7 @@
 <%- include('../partials/header') %>
 
-<section class="panel">
+<section class="form-card">
+  <p class="eyebrow">Order details</p>
   <h1><%= title %></h1>
   <form action="<%= action %>" method="post">
     <label>Customer Name <input type="text" name="customerName" value="<%= order.customerName || currentUser.name %>" required></label>
@@ -45,7 +46,10 @@
         </select>
       </label>
     <% } %>
-    <button type="submit">Save</button>
+    <div class="form-actions">
+      <button type="submit">Save</button>
+      <a class="button secondary" href="/orders">Cancel</a>
+    </div>
   </form>
 </section>
 

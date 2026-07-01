@@ -1,11 +1,15 @@
 <%- include('../partials/header') %>
 
-<section class="panel">
+<section class="form-card">
+  <p class="eyebrow">Category details</p>
   <h1><%= title %></h1>
   <form action="<%= action %>" method="post">
     <label>Name <input type="text" name="name" value="<%= category.name || '' %>" required></label>
     <label>Description <textarea name="description"><%= category.description || '' %></textarea></label>
-    <button type="submit">Save</button>
+    <div class="form-actions">
+      <button type="submit">Save</button>
+      <a class="button secondary" href="/categories">Cancel</a>
+    </div>
   </form>
 </section>
 

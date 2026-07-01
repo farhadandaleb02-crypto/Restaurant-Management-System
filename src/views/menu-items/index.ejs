@@ -1,28 +1,49 @@
 <%- include('../partials/header') %>
 
 <div class="page-title">
-  <h1>Menu Items</h1>
+  <div>
+    <p class="eyebrow">Kitchen catalog</p>
+    <h1>Menu Items</h1>
+    <p class="muted">Showcase dishes with pictures, pricing, category, and availability.</p>
+  </div>
   <a class="button" href="/menu-items/new">New Menu Item</a>
 </div>
 
-<table>
-  <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr></thead>
-  <tbody>
+<% if (menuItems.length === 0) { %>
+  <section class="empty-state">
+    <h2>No menu items yet</h2>
+    <p>Add dishes with prices and pictures to start building the menu.</p>
+    <a class="button" href="/menu-items/new">New Menu Item</a>
+  </section>
+<% } else { %>
+  <section class="menu-grid">
     <% menuItems.forEach((item) => { %>
-      <tr>
-        <td><%= item.name %></td>
-        <td><%= item.category ? item.category.name : '' %></td>
-        <td>$<%= item.price.toFixed(2) %></td>
-        <td><%= item.isAvailable ? 'Yes' : 'No' %></td>
-        <td class="actions">
-          <a href="/menu-items/<%= item.id %>/edit">Edit</a>
-          <form action="/menu-items/<%= item.id %>?_method=DELETE" method="post">
-            <button type="submit">Delete</button>
-          </form>
-        </td>
-      </tr>
+      <article class="menu-card">
+        <% if (item.imagePath) { %>
+          <img src="<%= item.imagePath %>" alt="Picture of <%= item.name %>" class="menu-image">
+        <% } else { %>
+          <div class="picture-placeholder">No picture</div>
+        <% } %>
+        <div class="menu-card-body">
+          <div class="menu-meta">
+            <h2><%= item.name %></h2>
+            <span class="price">$<%= item.price.toFixed(2) %></span>
+          </div>
+          <p><%= item.description || 'No description added yet.' %></p>
+          <div class="menu-meta">
+            <span class="badge"><%= item.category ? item.category.name : 'Uncategorized' %></span>
+            <span class="badge <%= item.isAvailable ? 'available' : 'unavailable' %>"><%= item.isAvailable ? 'Available' : 'Unavailable' %></span>
+          </div>
+          <div class="actions">
+            <a class="button edit" href="/menu-items/<%= item.id %>/edit">Edit</a>
+            <form action="/menu-items/<%= item.id %>?_method=DELETE" method="post">
+              <button class="delete" type="submit">Delete</button>
+            </form>
+          </div>
+        </div>
+      </article>
     <% }) %>
-  </tbody>
-</table>
+  </section>
+<% } %>
 
 <%- include('../partials/footer') %>

@@ -26,7 +26,7 @@ async function createForm(req, res, next) {
 
 async function store(req, res, next) {
   try {
-    await MenuItem.create(menuItemData(req.body));
+    await MenuItem.create(menuItemData(req.body, req.file));
     res.redirect('/menu-items');
   } catch (error) {
     next(error);
@@ -52,7 +52,7 @@ async function editForm(req, res, next) {
 
 async function update(req, res, next) {
   try {
-    await MenuItem.findByIdAndUpdate(req.params.id, menuItemData(req.body), { runValidators: true });
+    await MenuItem.findByIdAndUpdate(req.params.id, menuItemData(req.body, req.file), { runValidators: true });
     res.redirect('/menu-items');
   } catch (error) {
     next(error);
@@ -86,7 +86,7 @@ async function apiShow(req, res, next) {
 
 async function apiStore(req, res, next) {
   try {
-    res.status(201).json(await MenuItem.create(menuItemData(req.body)));
+    res.status(201).json(await MenuItem.create(menuItemData(req.body, req.file)));
   } catch (error) {
     next(error);
   }
@@ -94,12 +94,9 @@ async function apiStore(req, res, next) {
 
 async function apiUpdate(req, res, next) {
   try {
-    res.json(
-      await MenuItem.findByIdAndUpdate(req.params.id, menuItemData(req.body), {
-        new: true,
-        runValidators: true,
-      })
-    );
+    const updateData = menuItemData(req.body, req.file);
+
+    res.json(await MenuItem.findByIdAndUpdate(req.params.id, updateData, { new: true, runValidators: true }));
   } catch (error) {
     next(error);
   }
@@ -114,15 +111,20 @@ async function apiDestroy(req, res, next) {
   }
 }
 
-function menuItemData(body) {
-  return {
+function menuItemData(body, file) {
+  const data = {
     name: body.name,
     description: body.description,
     price: Number(body.price || 0),
     category: body.category,
-    imageUrl: body.imageUrl,
     isAvailable: body.isAvailable === 'on' || body.isAvailable === true || body.isAvailable === 'true',
   };
+
+  if (file) {
+    data.imagePath = `/uploads/menu-items/${file.filename}`;
+  }
+
+  return data;
 }
 
 module.exports = {

@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+
+<div class="page-title">
+  <div>
+    <p class="eyebrow">Team access</p>
+    <h1>Staff</h1>
+    <p class="muted">Manage restaurant staff accounts and roles you are allowed to control.</p>
+  </div>
+  <a class="button" href="/staff/create">Add Staff</a>
+</div>
+
+<% if (staff.length === 0) { %>
+  <section class="empty-state">
+    <h2>No staff accounts found</h2>
+    <p>Add a staff account to give your team access to the system.</p>
+    <a class="button" href="/staff/create">Add Staff</a>
+  </section>
+<% } else { %>
+  <section class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <% staff.forEach((staffUser) => { %>
+            <tr>
+              <td><%= staffUser.name %></td>
+              <td><%= staffUser.email %></td>
+              <td><span class="badge role-<%= staffUser.role %>"><%= staffUser.role %></span></td>
+              <td><%= staffUser.createdAt ? staffUser.createdAt.toLocaleDateString() : '' %></td>
+              <td class="actions">
+                <a class="button edit" href="/staff/<%= staffUser.id %>/edit">Edit</a>
+                <form action="/staff/<%= staffUser.id %>?_method=DELETE" method="post">
+                  <button class="delete" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>

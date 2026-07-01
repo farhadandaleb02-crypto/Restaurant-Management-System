@@ -7,22 +7,28 @@
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
+    <% const activeTitle = String(title || '').toLowerCase(); %>
     <header class="topbar">
-      <a href="/dashboard" class="brand">Restaurant Management</a>
+      <a href="/dashboard" class="brand" aria-label="Restaurant Management dashboard">
+        <span class="brand-mark">RM</span>
+        <span>Restaurant Management</span>
+      </a>
       <nav>
         <% if (currentUser) { %>
-          <a href="/dashboard">Dashboard</a>
+          <a class="nav-link <%= activeTitle.includes('dashboard') ? 'active' : '' %>" href="/dashboard">Dashboard</a>
           <% if (['owner', 'manager'].includes(currentUser.role)) { %>
-            <a href="/categories">Categories</a>
-            <a href="/menu-items">Menu Items</a>
+            <a class="nav-link <%= activeTitle.includes('category') ? 'active' : '' %>" href="/categories">Categories</a>
+            <a class="nav-link <%= activeTitle.includes('menu') ? 'active' : '' %>" href="/menu-items">Menu Items</a>
+            <a class="nav-link <%= activeTitle.includes('staff') ? 'active' : '' %>" href="/staff">Staff</a>
           <% } %>
-          <a href="/orders">Orders</a>
+          <a class="nav-link <%= activeTitle.includes('order') ? 'active' : '' %>" href="/orders">Orders</a>
+          <span class="user-chip"><%= currentUser.name %> <span class="role"><%= currentUser.role %></span></span>
           <form action="/logout" method="post" class="inline">
-            <button type="submit">Logout</button>
+            <button type="submit" class="button secondary">Logout</button>
           </form>
         <% } else { %>
-          <a href="/login">Login</a>
-          <a href="/register">Register</a>
+          <a class="nav-link <%= activeTitle.includes('login') ? 'active' : '' %>" href="/login">Login</a>
+          <a class="button" href="/register">Register</a>
         <% } %>
       </nav>
     </header>

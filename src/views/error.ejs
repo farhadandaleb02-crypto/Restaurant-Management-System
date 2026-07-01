@@ -1,9 +1,10 @@
 <%- include('partials/header') %>
 
-<section class="panel narrow">
+<section class="panel narrow error-page">
+  <p class="eyebrow">Something needs attention</p>
   <h1><%= title %></h1>
   <p class="error"><%= message %></p>
-  <a href="/dashboard">Back to dashboard</a>
+  <a class="button" href="/dashboard">Back to dashboard</a>
 </section>
 
 <%- include('partials/footer') %>

@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<section class="form-card">
+  <p class="eyebrow">Staff account</p>
+  <h1><%= title %></h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form action="<%= action %>" method="post">
+    <label>Name <input type="text" name="name" value="<%= staffUser.name || '' %>" required></label>
+    <label>Email <input type="email" name="email" value="<%= staffUser.email || '' %>" required></label>
+    <label>Password <input type="password" name="password" <%= staffUser.id ? '' : 'required' %>></label>
+    <label>Role
+      <select name="role" required>
+        <% roles.forEach((role) => { %>
+          <option value="<%= role %>" <%= staffUser.role === role ? 'selected' : '' %>><%= role %></option>
+        <% }) %>
+      </select>
+    </label>
+    <div class="form-actions">
+      <button type="submit">Save</button>
+      <a class="button secondary" href="/staff">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

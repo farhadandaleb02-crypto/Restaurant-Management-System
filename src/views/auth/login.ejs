@@ -1,13 +1,17 @@
 <%- include('../partials/header') %>
 
-<section class="panel narrow">
-  <h1>Login</h1>
-  <% if (error) { %><p class="error"><%= error %></p><% } %>
-  <form action="/login" method="post">
-    <label>Email <input type="email" name="email" required></label>
-    <label>Password <input type="password" name="password" required></label>
-    <button type="submit">Login</button>
-  </form>
-</section>
+<div class="auth-shell">
+  <section class="auth-card">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Login</h1>
+    <p class="muted">Sign in to manage the restaurant menu, orders, and daily operations.</p>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form action="/login" method="post">
+      <label>Email <input type="email" name="email" required></label>
+      <label>Password <input type="password" name="password" required></label>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+</div>
 
 <%- include('../partials/footer') %>

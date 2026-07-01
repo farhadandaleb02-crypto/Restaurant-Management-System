@@ -1,23 +1,18 @@
 <%- include('../partials/header') %>
 
-<section class="panel narrow">
-  <h1>Register</h1>
-  <% if (error) { %><p class="error"><%= error %></p><% } %>
-  <form action="/register" method="post">
-    <label>Name <input type="text" name="name" required></label>
-    <label>Email <input type="email" name="email" required></label>
-    <label>Password <input type="password" name="password" required></label>
-    <label>Role
-      <select name="role">
-        <option value="customer">Customer</option>
-        <option value="owner">Owner</option>
-        <option value="manager">Manager</option>
-        <option value="waiter">Waiter</option>
-        <option value="kitchen">Kitchen</option>
-      </select>
-    </label>
-    <button type="submit">Create Account</button>
-  </form>
-</section>
+<div class="auth-shell">
+  <section class="auth-card">
+    <p class="eyebrow">Join the team</p>
+    <h1>Register</h1>
+    <p class="muted">Create your customer account.</p>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form action="/register" method="post">
+      <label>Name <input type="text" name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Password <input type="password" name="password" required></label>
+      <button type="submit">Create Account</button>
+    </form>
+  </section>
+</div>
 
 <%- include('../partials/footer') %>

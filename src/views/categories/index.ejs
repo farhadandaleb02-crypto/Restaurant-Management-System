@@ -1,26 +1,37 @@
 <%- include('../partials/header') %>
 
 <div class="page-title">
-  <h1>Categories</h1>
-  <a class="button" href="/categories/new">New Category</a>
+  <div>
+    <p class="eyebrow">Menu organization</p>
+    <h1>Categories</h1>
+    <p class="muted">Group menu items so customers and staff can find dishes quickly.</p>
+  </div>
+  <a class="button" href="/categories/new">Add Category</a>
 </div>
 
-<table>
-  <thead><tr><th>Name</th><th>Description</th><th>Actions</th></tr></thead>
-  <tbody>
+<% if (categories.length === 0) { %>
+  <section class="empty-state">
+    <h2>No categories yet</h2>
+    <p>Add your first category to start building the restaurant menu.</p>
+    <a class="button" href="/categories/new">Add Category</a>
+  </section>
+<% } else { %>
+  <section class="category-grid">
     <% categories.forEach((category) => { %>
-      <tr>
-        <td><%= category.name %></td>
-        <td><%= category.description || '' %></td>
-        <td class="actions">
-          <a href="/categories/<%= category.id %>/edit">Edit</a>
+      <article class="category-card">
+        <div>
+          <h2><%= category.name %></h2>
+          <p><%= category.description || 'No description added yet.' %></p>
+        </div>
+        <div class="actions">
+          <a class="button edit" href="/categories/<%= category.id %>/edit">Edit</a>
           <form action="/categories/<%= category.id %>?_method=DELETE" method="post">
-            <button type="submit">Delete</button>
+            <button class="delete" type="submit">Delete</button>
           </form>
-        </td>
-      </tr>
+        </div>
+      </article>
     <% }) %>
-  </tbody>
-</table>
+  </section>
+<% } %>
 
 <%- include('../partials/footer') %>
