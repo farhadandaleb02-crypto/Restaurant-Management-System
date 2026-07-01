@@ -156,7 +156,7 @@ async function staffData(req, requirePassword, existingUser = null) {
     throw staffError('Email is already in use.', 400);
   }
 
-  const data = { name, email: normalizedEmail, role };
+  const data = { name, email: normalizedEmail, role, isVerified: true };
 
   if (password) {
     data.password = await bcrypt.hash(password, 10);
@@ -212,6 +212,9 @@ function staffError(message, statusCode) {
 }
 
 module.exports = {
+  _test: {
+    staffData,
+  },
   apiDestroy,
   apiIndex,
   apiShow,

@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<section class="welcome">
+  <div>
+    <p class="eyebrow">Customer dashboard</p>
+    <h1>Welcome, <%= currentUser.name %></h1>
+    <p>Browse the menu, place a new order, and follow your own orders from one simple page.</p>
+  </div>
+  <div class="welcome-badge">
+    <strong>Customer</strong>
+    <span class="role">Account</span>
+  </div>
+</section>
+
+<section class="customer-actions">
+  <article class="category-card">
+    <div>
+      <h2>Browse Menu</h2>
+      <p>See available dishes and choose what looks good today.</p>
+    </div>
+    <a class="button" href="/menu-items">Browse Menu</a>
+  </article>
+  <article class="category-card">
+    <div>
+      <h2>Create Order</h2>
+      <p>Start a dine-in, takeaway, or delivery order.</p>
+    </div>
+    <a class="button success" href="/orders/new">Create Order</a>
+  </article>
+  <article class="category-card">
+    <div>
+      <h2>My Orders</h2>
+      <p>View your own order history and current order status.</p>
+    </div>
+    <a class="button secondary" href="/orders">My Orders</a>
+  </article>
+  <article class="category-card">
+    <div>
+      <h2>Logout</h2>
+      <p>Finished for now? Sign out of your customer account.</p>
+    </div>
+    <form action="/logout" method="post">
+      <button type="submit" class="delete">Logout</button>
+    </form>
+  </article>
+</section>
+
+<%- include('../partials/footer') %>

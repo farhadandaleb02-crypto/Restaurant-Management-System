@@ -489,13 +489,18 @@ tr:last-child td {
 }
 
 .category-grid,
-.menu-grid {
+.menu-grid,
+.customer-actions {
   display: grid;
   gap: 18px;
 }
 
 .category-grid {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.customer-actions {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 }
 
 .category-card,

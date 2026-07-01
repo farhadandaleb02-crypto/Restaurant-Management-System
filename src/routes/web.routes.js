@@ -13,11 +13,15 @@ router.get('/', (req, res) => res.redirect(req.user ? '/dashboard' : '/login'));
 
 router.get('/register', authController.showRegister);
 router.post('/register', authController.registerWeb);
+router.get('/verify-otp', authController.showVerifyOtp);
+router.post('/verify-otp', authController.verifyOtpWeb);
+router.post('/resend-otp', authController.resendOtpWeb);
 router.get('/login', authController.showLogin);
 router.post('/login', authController.loginWeb);
 router.post('/logout', authController.logoutWeb);
 
 router.get('/dashboard', ensureLoggedIn, dashboardController.dashboard);
+router.get('/customer/dashboard', ensureLoggedIn, requireRoles('customer'), dashboardController.customerDashboard);
 
 router.get('/staff', ensureLoggedIn, requireRoles('owner', 'manager'), staffController.index);
 router.get('/staff/create', ensureLoggedIn, requireRoles('owner', 'manager'), staffController.createForm);
@@ -33,7 +37,7 @@ router.get('/categories/:id/edit', ensureLoggedIn, requireRoles('owner', 'manage
 router.put('/categories/:id', ensureLoggedIn, requireRoles('owner', 'manager'), categoryController.update);
 router.delete('/categories/:id', ensureLoggedIn, requireRoles('owner', 'manager'), categoryController.destroy);
 
-router.get('/menu-items', ensureLoggedIn, requireRoles('owner', 'manager'), menuController.index);
+router.get('/menu-items', ensureLoggedIn, requireRoles('owner', 'manager', 'customer'), menuController.index);
 router.get('/menu-items/new', ensureLoggedIn, requireRoles('owner', 'manager'), menuController.createForm);
 router.post('/menu-items', ensureLoggedIn, requireRoles('owner', 'manager'), upload.single('image'), menuController.store);
 router.get('/menu-items/:id/edit', ensureLoggedIn, requireRoles('owner', 'manager'), menuController.editForm);

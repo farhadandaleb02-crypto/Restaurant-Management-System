@@ -9,19 +9,27 @@
   <body>
     <% const activeTitle = String(title || '').toLowerCase(); %>
     <header class="topbar">
-      <a href="/dashboard" class="brand" aria-label="Restaurant Management dashboard">
+      <a href="<%= currentUser && currentUser.role === 'customer' ? '/customer/dashboard' : '/dashboard' %>" class="brand" aria-label="Restaurant Management dashboard">
         <span class="brand-mark">RM</span>
         <span>Restaurant Management</span>
       </a>
       <nav>
         <% if (currentUser) { %>
-          <a class="nav-link <%= activeTitle.includes('dashboard') ? 'active' : '' %>" href="/dashboard">Dashboard</a>
+          <% if (currentUser.role === 'customer') { %>
+            <a class="nav-link <%= activeTitle.includes('customer dashboard') ? 'active' : '' %>" href="/customer/dashboard">Customer Dashboard</a>
+            <a class="nav-link <%= activeTitle.includes('menu') ? 'active' : '' %>" href="/menu-items">Menu</a>
+            <a class="nav-link <%= activeTitle.includes('order') ? 'active' : '' %>" href="/orders">My Orders</a>
+          <% } else { %>
+            <a class="nav-link <%= activeTitle.includes('dashboard') ? 'active' : '' %>" href="/dashboard">Dashboard</a>
+          <% } %>
           <% if (['owner', 'manager'].includes(currentUser.role)) { %>
             <a class="nav-link <%= activeTitle.includes('category') ? 'active' : '' %>" href="/categories">Categories</a>
             <a class="nav-link <%= activeTitle.includes('menu') ? 'active' : '' %>" href="/menu-items">Menu Items</a>
             <a class="nav-link <%= activeTitle.includes('staff') ? 'active' : '' %>" href="/staff">Staff</a>
           <% } %>
-          <a class="nav-link <%= activeTitle.includes('order') ? 'active' : '' %>" href="/orders">Orders</a>
+          <% if (currentUser.role !== 'customer') { %>
+            <a class="nav-link <%= activeTitle.includes('order') ? 'active' : '' %>" href="/orders">Orders</a>
+          <% } %>
           <span class="user-chip"><%= currentUser.name %> <span class="role"><%= currentUser.role %></span></span>
           <form action="/logout" method="post" class="inline">
             <button type="submit" class="button secondary">Logout</button>

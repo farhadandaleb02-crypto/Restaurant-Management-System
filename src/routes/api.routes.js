@@ -10,6 +10,8 @@ const { upload } = require('../middlewares/upload.middleware');
 
 router.post('/auth/register', authController.registerApi);
 router.post('/auth/login', authController.loginApi);
+router.post('/auth/verify-otp', authController.verifyOtpApi);
+router.post('/auth/resend-otp', authController.resendOtpApi);
 router.get('/auth/profile', authenticateJwt, authController.profileApi);
 
 router.use(authenticateJwt);

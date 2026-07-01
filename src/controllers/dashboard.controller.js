@@ -4,6 +4,10 @@ const Order = require('../models/Order');
 
 async function dashboard(req, res, next) {
   try {
+    if (req.user.role === 'customer') {
+      return res.redirect('/customer/dashboard');
+    }
+
     const [totalCategories, totalMenuItems, totalOrders, pendingOrders, completedOrders, sales] =
       await Promise.all([
         Category.countDocuments(),
@@ -33,4 +37,8 @@ async function dashboard(req, res, next) {
   }
 }
 
-module.exports = { dashboard };
+function customerDashboard(req, res) {
+  res.render('customer/dashboard', { title: 'Customer Dashboard' });
+}
+
+module.exports = { customerDashboard, dashboard };

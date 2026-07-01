@@ -10,6 +10,11 @@ const userSchema = new mongoose.Schema(
       enum: ['owner', 'manager', 'waiter', 'kitchen', 'customer'],
       default: 'customer',
     },
+    isVerified: { type: Boolean, default: true },
+    otpHash: String,
+    otpExpiresAt: Date,
+    otpAttempts: { type: Number, default: 0 },
+    otpLastSentAt: Date,
   },
   { timestamps: true }
 );

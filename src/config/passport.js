@@ -13,6 +13,10 @@ function configurePassport(passport) {
           return done(null, false, { message: 'Invalid email or password' });
         }
 
+        if (user.isVerified === false) {
+          return done(null, false, { message: 'Please verify your email before logging in' });
+        }
+
         return done(null, user);
       } catch (error) {
         return done(error);
@@ -29,6 +33,11 @@ function configurePassport(passport) {
       async (payload, done) => {
         try {
           const user = await User.findById(payload.id);
+
+          if (user && user.isVerified === false) {
+            return done(null, false);
+          }
+
           return done(null, user || false);
         } catch (error) {
           return done(error, false);

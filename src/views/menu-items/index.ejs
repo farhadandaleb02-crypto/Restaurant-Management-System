@@ -6,14 +6,18 @@
     <h1>Menu Items</h1>
     <p class="muted">Showcase dishes with pictures, pricing, category, and availability.</p>
   </div>
-  <a class="button" href="/menu-items/new">New Menu Item</a>
+  <% if (['owner', 'manager'].includes(currentUser.role)) { %>
+    <a class="button" href="/menu-items/new">New Menu Item</a>
+  <% } %>
 </div>
 
 <% if (menuItems.length === 0) { %>
   <section class="empty-state">
     <h2>No menu items yet</h2>
-    <p>Add dishes with prices and pictures to start building the menu.</p>
-    <a class="button" href="/menu-items/new">New Menu Item</a>
+    <p><%= ['owner', 'manager'].includes(currentUser.role) ? 'Add dishes with prices and pictures to start building the menu.' : 'The restaurant menu is not available yet.' %></p>
+    <% if (['owner', 'manager'].includes(currentUser.role)) { %>
+      <a class="button" href="/menu-items/new">New Menu Item</a>
+    <% } %>
   </section>
 <% } else { %>
   <section class="menu-grid">
@@ -34,12 +38,14 @@
             <span class="badge"><%= item.category ? item.category.name : 'Uncategorized' %></span>
             <span class="badge <%= item.isAvailable ? 'available' : 'unavailable' %>"><%= item.isAvailable ? 'Available' : 'Unavailable' %></span>
           </div>
-          <div class="actions">
-            <a class="button edit" href="/menu-items/<%= item.id %>/edit">Edit</a>
-            <form action="/menu-items/<%= item.id %>?_method=DELETE" method="post">
-              <button class="delete" type="submit">Delete</button>
-            </form>
-          </div>
+          <% if (['owner', 'manager'].includes(currentUser.role)) { %>
+            <div class="actions">
+              <a class="button edit" href="/menu-items/<%= item.id %>/edit">Edit</a>
+              <form action="/menu-items/<%= item.id %>?_method=DELETE" method="post">
+                <button class="delete" type="submit">Delete</button>
+              </form>
+            </div>
+          <% } %>
         </div>
       </article>
     <% }) %>

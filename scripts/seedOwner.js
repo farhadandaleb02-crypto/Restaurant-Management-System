@@ -32,6 +32,7 @@ async function seedOwner() {
     email,
     password: hashedPassword,
     role: 'owner',
+    isVerified: true,
   });
 
   console.log(`Owner account created for ${email}.`);

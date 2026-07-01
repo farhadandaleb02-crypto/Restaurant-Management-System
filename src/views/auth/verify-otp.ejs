@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<div class="auth-shell">
+  <section class="auth-card">
+    <p class="eyebrow">Email verification</p>
+    <h1>Verify Account</h1>
+    <p class="muted">Enter the 6-digit code sent to your email. The code expires after 10 minutes.</p>
+    <% if (message) { %><p class="alert success"><%= message %></p><% } %>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <form action="/verify-otp" method="POST">
+      <label>Email
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value="<%= email || '' %>"
+          readonly
+          required
+        >
+      </label>
+      <label>OTP Code
+        <input
+          type="text"
+          id="otp"
+          name="otp"
+          inputmode="numeric"
+          pattern="[0-9]{6}"
+          maxlength="6"
+          required
+        >
+      </label>
+      <button type="submit">Verify Account</button>
+    </form>
+    <form action="/resend-otp" method="POST">
+      <input type="hidden" name="email" value="<%= email || '' %>">
+      <button type="submit">Resend OTP</button>
+    </form>
+    <a href="/login">Back to login</a>
+  </section>
+</div>
+
+<%- include('../partials/footer') %>
